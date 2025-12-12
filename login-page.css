@@ -12,6 +12,9 @@ body {
   justify-content: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+/* Floating shapes container
+   Key fix: pointer-events:none so it doesn't intercept clicks/focus */
 .floating-objects {
   position: absolute;
   width: 100%;
@@ -19,15 +22,21 @@ body {
   top: 0;
   left: 0;
   overflow: hidden;
-        }
+
+  pointer-events: none; /* allow clicks to pass through */
+  z-index: 0; /* keep behind the form */
+}
 
 .float {
   position: absolute;
   border-radius: 50%;
   opacity: 0.16;
   animation: float 5s infinite ease-in-out;
-        }
+  /* floats themselves should not capture pointer events */
+  pointer-events: none;
+}
 
+/* individual floats */
 .float:nth-child(1) {
   width: 80px;
   height: 80px;
@@ -35,7 +44,7 @@ body {
   top: 20%;
   left: 10%;
   animation-delay: 0s;
-        }
+}
 
 .float:nth-child(2) {
   width: 60px;
@@ -44,7 +53,7 @@ body {
   top: 75%;
   left: 90%;
   animation-delay: 2s;
-        }
+}
 
 .float:nth-child(3) {
   width: 100px;
@@ -53,7 +62,7 @@ body {
   top: 40%;
   left: 100%;
   animation-delay: 4s;
-        }
+}
 
 .float:nth-child(4) {
   width: 50px;
@@ -62,7 +71,7 @@ body {
   top: 70%;
   left: 20%;
   animation-delay: 1s;
-        }
+}
 
 .float:nth-child(5) {
   width: 70px;
@@ -71,7 +80,8 @@ body {
   top: 45%;
   left: 25%;
   animation-delay: 3s;
-        }
+}
+
 .float:nth-child(6) {
   width: 70px;
   height: 70px;
@@ -79,7 +89,8 @@ body {
   top: 10%;
   left: 80%;
   animation-delay: 3s;
-        }
+}
+
 .float:nth-child(7) {
   width: 60px;
   height: 60px;
@@ -87,37 +98,41 @@ body {
   top: 80%;
   left: 5%;
   animation-delay: 2s;
-        }
+}
+
 .float:nth-child(8) {
   width: 60px;
   height: 60px;
   background: #ebe460;
   top: 70%;
   left: 75%;
-  opacity:0.15;
+  opacity: 0.15;
   animation-delay: 4s;
-        }
+}
+
 .float:nth-child(9) {
   width: 60px;
   height: 60px;
   background: #ebe460;
   top: 40%;
   left: 87%;
-  opacity:0.15;
+  opacity: 0.15;
   animation-delay: 4s;
-        }
+}
 
 @keyframes float {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
-            }
+  }
   50% {
     transform: translateY(-30px) rotate(180deg);
   }
-        }
+}
 
 /* Main Login Box */
 .form-box {
+  position: relative; /* enable z-index to keep above floats */
+  z-index: 1;         /* sits above the floating shapes */
   max-width: 450px;
   width: 100%;
   margin: 20px;
@@ -170,6 +185,8 @@ body {
   border-radius: 10px;
   font-size: 15px;
   transition: all 0.3s ease;
+  background-clip: padding-box;
+  /* caret and focus will show normally */
 }
 
 .form-control:focus {
@@ -195,6 +212,7 @@ body {
   padding: 5px;
   opacity: 0.6;
   transition: opacity 0.3s ease;
+  pointer-events: auto; /* allow clicks on the toggle */
 }
 
 .password-toggle:hover {
@@ -212,6 +230,12 @@ body {
 .form-check-label {
   font-size: 14px;
   color: #495057;
+  cursor: pointer; /* clicking label toggles checkbox */
+}
+
+/* ensure checkbox itself indicates pointer */
+.form-check-input {
+  cursor: pointer;
 }
 
 /* Forgot password */
@@ -221,11 +245,15 @@ body {
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
+  outline: none;
 }
 
-.forgot-link:hover {
+.forgot-link:hover,
+.forgot-link:focus {
   color: #764ba2;
   text-decoration: underline;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.08);
+  border-radius: 4px;
 }
 
 /* Login Button */
@@ -239,6 +267,7 @@ body {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  color: #fff;
 }
 
 .btn-primary:hover {
@@ -295,11 +324,15 @@ body {
   font-weight: 600;
   margin-left: 5px;
   transition: color 0.3s ease;
+  outline: none;
 }
 
-.signup-link:hover {
+.signup-link:hover,
+.signup-link:focus {
   color: #764ba2;
   text-decoration: underline;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.08);
+  border-radius: 4px;
 }
 
 /* Error messages */
