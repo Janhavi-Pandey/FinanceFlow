@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personal Finance Dashboard</title>
+<style>
+
+/* ------------ General Layout Styling ------------ */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f4f6fa;
+    color:#333;
+}
+
+header{
+    background:#4B6EF5;
+    padding:20px;
+    color:#fff;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* ------------ Container Sections ------------ */
+.section{
+    width:90%;
+    margin:20px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.05);
+}
+
+/* Overview Summary */
+.summary-boxes{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.summary-item{
+    flex:1;
+    background:#eef2ff;
+    padding:20px;
+    border-radius:8px;
+    min-width:200px;
+}
+
+/* Monthly Expense Tracker */
+.expense-bar{
+    background:#dce3ff;
+    height:20px;
+    width:80%;
+    border-radius:20px;
+    margin-top:10px;
+    position:relative;
+}
+.expense-fill{
+    background:#4B6EF5;
+    height:20px;
+    width:60%;
+    border-radius:20px;
+}
+
+/* Income vs Expense Chart (simple bar style) */
+.bar-chart{
+    display:flex;
+    gap:30px;
+    margin-top:20px;
+}
+.bar-item{
+    text-align:center;
+}
+.bar{
+    width:40px;
+    background:#4B6EF5;
+    height:120px;
+    margin:auto;
+    border-radius:5px;
+}
+.bar.expense{
+    background:#ff6b6b;
+    height:150px;
+}
+
+/* ------------ PIE CHARTS (Pseudo charts) ------------ */
+.pie-box{
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:conic-gradient(#4B6EF5 0 40%, #ff6b6b 40% 70%, #ffaa00 70% 100%);
+    position:absolute;
+    cursor:move; /* not draggable fully but gives the feel */
+    top:200px;
+    left:60%;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Tooltip on hover */
+.pie-box:hover::after{
+    content:"Food 40% | Shopping 30% | Bills 30%";
+    position:absolute;
+    top:105%;
+    left:50%;
+    transform:translateX(-50%);
+    background:#333;
+    color:white;
+    padding:6px 10px;
+    border-radius:6px;
+    white-space:nowrap;
+    font-size:13px;
+}
+
+/* Second Pie Chart */
+.pie-box2{
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:conic-gradient(#00b16a 0 50%, #d82a2a 50% 100%);
+    position:absolute;
+    cursor:move;
+    top:500px;
+    left:65%;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+.pie-box2:hover::after{
+    content:"In Budget 50% | Out of Budget 50%";
+    position:absolute;
+    top:105%;
+    left:50%;
+    transform:translateX(-50%);
+    background:#222;
+    color:white;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:13px;
+}
+
+/* ------------ Transactions ------------ */
+.transactions li{
+    background:#f5f7ff;
+    padding:10px;
+    border-radius:5px;
+    margin:8px 0;
+}
+
+/* ------------ AI Assistant Floating ------------ */
+#assistant{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:#4B6EF5;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:12px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    cursor:pointer;
+    animation:bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+}
+
+</style>
+</head>
+<body>
+<img src="" alt="">
+<header>Personal Finance Dashboard</header>
+
+<!-- 1. Overview / Summary -->
+<div class="section">
+    <h2>Overview / Summary</h2>
+    <div class="summary-boxes">
+        <div class="summary-item">Total Income: ₹50,000</div>
+        <div class="summary-item">Total Expenses: ₹32,000</div>
+        <div class="summary-item">Savings: ₹18,000</div>
+        <div class="summary-item">Balance: ₹18,000</div>
+    </div>
+</div>
+
+<!-- 2. Monthly Expense Tracker -->
+<div class="section">
+    <h2>Monthly Expense Tracker</h2>
+    <p>Current Month Spending: ₹32,000 / ₹50,000</p>
+    <div class="expense-bar">
+        <div class="expense-fill"></div>
+    </div>
+</div>
+
+<!-- 3. Income vs Expense Comparison -->
+<div class="section">
+    <h2>Income vs Expense</h2>
+    <div class="bar-chart">
+        <div class="bar-item">
+            <div class="bar"></div>
+            Income
+        </div>
+        <div class="bar-item">
+            <div class="bar expense"></div>
+            Expenses
+        </div>
+    </div>
+</div>
+
+<!-- 4. Category Breakdown (Pie Chart) -->
+<div class="pie-box"></div>
+
+<!-- 5. Recent Transactions -->
+<div class="section">
+    <h2>Recent Transactions</h2>
+    <ul class="transactions">
+        <li>Food – ₹500 – 22 Nov</li>
+        <li>Transport – ₹120 – 22 Nov</li>
+        <li>Electricity Bill – ₹900 – 20 Nov</li>
+        <li>Shopping – ₹2100 – 18 Nov</li>
+    </ul>
+</div>
+
+<!-- 6. Budget Planner -->
+<div class="section">
+    <h2>Budget Planner</h2>
+    <p>Food Budget: ₹5,000</p>
+    <p>Shopping Budget: ₹3,000</p>
+    <p>Transport Budget: ₹2,000</p>
+</div>
+
+<!-- 7. Savings Goal Tracker -->
+<div class="section">
+    <h2>Savings Goals</h2>
+    <p>Laptop Fund – 60% Completed</p>
+    <div class="expense-bar"><div class="expense-fill" style="width:60%;"></div></div>
+</div>
+
+<!-- Second Pie Chart: In-budget vs Out-of-budget -->
+<div class="pie-box2"></div>
+
+<!-- Floating Assistant -->
+<div id="assistant">How may<br> I help you?</div>
+
+</body>
+</html>
