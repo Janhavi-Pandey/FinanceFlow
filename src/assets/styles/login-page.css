@@ -252,7 +252,7 @@ body {
 .forgot-link:focus {
   color: #764ba2;
   text-decoration: underline;
-  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.08);
+   
   border-radius: 4px;
 }
 
@@ -331,7 +331,7 @@ body {
 .signup-link:focus {
   color: #764ba2;
   text-decoration: underline;
-  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.08);
+   
   border-radius: 4px;
 }
 

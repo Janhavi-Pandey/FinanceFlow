@@ -1,0 +1,28 @@
+.operation-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3000;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(41, 190, 126, 0.65);
+  border-radius: 0.75rem;
+  background: #193b37;
+  color: #e4edf3;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.operation-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.operation-toast[data-type="error"] {
+  border-color: #e07878;
+  background: #4a282b;
+}

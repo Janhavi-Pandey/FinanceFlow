@@ -30,6 +30,7 @@
             font-weight: bold;
             color: #29BE7E;
             text-shadow: 0 0 20px rgba(41, 190, 126, 0.5);
+            text-decoration: none;
         }
 
         .nav-links {
@@ -309,12 +310,19 @@
             padding: 2rem;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
         }
 
         .feature-box:hover {
             transform: scale(1.05);
             border-color: #29BE7E;
             box-shadow: 0 8px 30px rgba(41, 190, 126, 0.3);
+        }
+
+        .feature-box:focus,
+        .preview-card:focus {
+            outline: 2px solid #ccc763;
+            outline-offset: 4px;
         }
 
         .feature-icon {
@@ -372,16 +380,61 @@
 
          
 
-        /* Footer */
-        footer {
-            background: #233E45;
-            padding: 2rem 5%;
-            text-align: center;
-            color: #B9C5D3;
+        .info-page {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #172f36, #316d60);
         }
 
-        footer p {
-            margin: 0.5rem 0;
+        .info-content,
+        .legal-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 5%;
+        }
+
+        .info-content h1,
+        .legal-content h1 {
+            color: #29BE7E;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+        }
+
+        .eyebrow {
+            color: #ccc763;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .steps article {
+            padding: 1.5rem;
+            border: 1px solid rgba(41,190,126,0.3);
+            border-radius: 15px;
+            background: rgba(50,118,160,0.18);
+        }
+
+        .steps span {
+            color: #ccc763;
+            font-weight: 800;
+        }
+
+        .steps h2,
+        .legal-content h2 {
+            color: #29BE7E;
+            margin: 0.75rem 0;
+        }
+
+        .steps p,
+        .legal-content p {
+            color: #B9C5D3;
+            line-height: 1.7;
+            margin-bottom: 1rem;
         }
 
         @media (max-width: 768px) {
@@ -395,5 +448,25 @@
 
             .features-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                gap: 0.5rem;
+                padding: 1rem 5%;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+            .btn-signin {
+                padding: 0.55rem 0.7rem;
+                font-size: 0.85rem;
             }
         }

@@ -4,20 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FinanceFlow-Smart Money Management</title>
-     <link rel="stylesheet" href="homepage.css">
+     <link rel="stylesheet" href="./assets/styles/homepage.css">
+    <link rel="stylesheet" href="./assets/styles/footer.css">
      <link rel="icon" href="https://img.icons8.com/?size=100&id=ntbOqE0dGZYl&format=png&color=000000">
 </head>
 <body>
     <!-- Navigation -->
     <nav>
-        <div class="logo">FinanceFlow</div>
+        <a class="logo" href="homepage.html">FinanceFlow</a>
         <div class="nav-links">
             <a href="#features">Features</a>
-            <a href="#preview-section">About</a>
+            <a href="login-page.html">Login</a>
             <a href="sign-up-page.html"><button class="btn-signin">Sign Up</button></a>
         </div>
     </nav>
-
+ 
     <!-- Hero Section -->
     <section class="hero">
         <div class="floating-objects">
@@ -52,7 +53,7 @@
             <div class="preview-card">
                 <div class="preview-card-icon">📊</div>
                 <h3>Smart Analytics</h3>
-                <p>Visual charts and insights help you understand spending patterns and make better financial decisions.</p>
+                <p>Line charts and category breakdowns help you understand spending patterns and make better financial decisions.</p>
             </div>
             <div class="preview-card">
                 <div class="preview-card-icon">🎯</div>
@@ -83,8 +84,8 @@
             </div>
             <div class="feature-box">
                 <div class="feature-icon">📈</div>
-                <h3>Income vs Expense</h3>
-                <p>Visual bar charts show the balance between what you earn and spend at a glance.</p>
+                <h3>Income vs Expenses vs Savings</h3>
+                <p>Line charts compare income, expenses, and savings across six months or one year.</p>
             </div>
             <div class="feature-box">
                 <div class="feature-icon">🥧</div>
@@ -114,7 +115,7 @@
             <div class="feature-box">
                 <div class="feature-icon">💡</div>
                 <h3>Saving Tips</h3>
-                <p>Receive personalized tips and motivation to help you reach your monthly savings goals.</p>
+                  <p>Use your dashboard analytics and financial analysis to build practical saving habits.</p>
             </div>
             <div class="feature-box">
                 <div class="feature-icon">🔍</div>
@@ -132,16 +133,25 @@
      
 
     <!-- Footer -->
-    <footer>
-        <p><strong>Author:</strong> JP</p>
-        <p>ABC University</p>
-        <p>finance_flow@gmail.com</p>
-
-
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="site-footer__logo" href="./homepage.html">FinanceFlow</a>
+                <p>Track spending, manage budgets, and build savings with confidence.</p>
+            </div>
+            <div class="site-footer__meta">
+                <nav class="site-footer__links" aria-label="Footer">
+                    <a href="./terms.html">Terms of Service</a>
+                    <a href="./privacy.html">Privacy Policy</a>
+                </nav>
+                <p class="site-footer__credit">Made with <span class="site-footer__heart" aria-hidden="true">♥</span> by Janhavi Pandey</p>
+            </div>
+        </div>
     </footer>
 
-    <!-- Chat Bot -->
-    <div class="chat-bot" onclick="alert('Chat support coming soon! We\'re here to help with your financial questions.')"></div>
+    <script type="module" src="./assets/scripts/app-bootstrap.js"></script>
+
+    
 
 </body>
 </html>

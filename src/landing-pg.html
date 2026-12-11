@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinanceFlow - Dashboard</title>
+    <link rel="stylesheet" href="./assets/styles/landing-pg.css">
+    <link rel="stylesheet" href="./assets/styles/operation-status.css">
+    <link rel="stylesheet" href="./assets/styles/footer.css">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=ntbOqE0dGZYl&format=png&color=000000">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-left">
+        <a class="logo" href="homepage.html">FinanceFlow</a>
+        <ul class="nav-links">
+          <li><a href="landing-pg.html">Dashboard</a></li>
+          <li><a href="transaction.html">Transactions</a></li>
+           
+        </ul>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" type="button" aria-label="Notifications">
+          🔔
+          <span class="notification-dot"></span>
+        </button>
+        <div class="notification-panel" id="notificationPanel" aria-hidden="true">
+          <div class="notification-panel-header"><strong>Notifications</strong><button id="markNotificationsRead" type="button">Mark all read</button></div>
+          <div id="notificationList"></div>
+        </div>
+        <div class="user-profile">
+          <span class="profile-avatar" aria-label="Profile" role="img"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+      <div class="dashboard-greeting">Welcome, <strong id="dashboardUserName">User</strong></div>
+      <div class="month-badge">
+        <label class="sr-only" for="monthSelect">Select month</label>
+        <label class="sr-only" for="yearSelect">Select year</label>
+        <div class="month-search-fields">
+          <div class="month-field">
+            <select id="monthSelect" aria-label="Select month"></select>
+          </div>
+          <div class="year-field">
+            <select id="yearSelect" aria-label="Select year"></select>
+          </div>
+        </div>
+        <input id="monthSelector" type="hidden" value="" aria-hidden="true" />
+      </div>
+      <!-- Urgent Bill Alert -->
+      <div class="urgent-alert is-dismissed" id="urgentAlert" aria-live="polite">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-content">
+          <h3 id="urgentAlertTitle">Bill needs attention</h3>
+          <p id="urgentAlertMessage"></p>
+        </div>
+        <div class="alert-amount" id="urgentAlertAmount"></div>
+        <button class="alert-close" id="closeAlertBtn" type="button" aria-label="Dismiss notification">×</button>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card income">
+          <h3>Income (selected month)</h3>
+          <div class="stat-value">₹85,000</div>
+          <div class="stat-change">+12% from last month</div>
+        </div>
+        <div class="stat-card expense">
+          <h3>Expenses (selected month)</h3>
+          <div class="stat-value">₹52,340</div>
+          <div class="stat-change">-5% from last month</div>
+        </div>
+        <div class="stat-card savings">
+          <h3>Savings (selected month)</h3>
+          <div class="stat-value">₹32,660</div>
+          <div class="stat-change">Transferred to savings goals this month</div>
+        </div>
+        <div class="stat-card balance">
+          <h3>Current Balance</h3>
+          <div class="stat-value">₹1,24,500</div>
+          <div class="stat-change">Available after savings goal contributions</div>
+        </div>
+      </div>
+
+      <!-- Income vs Expense Chart -->
+      <div class="chart-section">
+        <div class="chart-header">
+          <h2>Income vs Expenses vs Savings</h2>
+          <div class="time-filter">
+            <button class="active" type="button" data-range="6">6 Months</button>
+            <button type="button" data-range="12">1 Year</button>
+          </div>
+        </div>
+        <div class="line-chart-container">
+          <canvas id="expenseChart" height="300"></canvas>
+          <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet" style="display:none;">
+            <!-- Grid lines -->
+            <line
+              x1="50"
+              y1="250"
+              x2="750"
+              y2="250"
+              stroke="rgba(127, 163, 160, 0.3)"
+              stroke-width="2"
+            />
+            <line
+              x1="50"
+              y1="200"
+              x2="750"
+              y2="200"
+              stroke="rgba(127, 163, 160, 0.2)"
+              stroke-width="1"
+            />
+            <line
+              x1="50"
+              y1="150"
+              x2="750"
+              y2="150"
+              stroke="rgba(127, 163, 160, 0.2)"
+              stroke-width="1"
+            />
+            <line
+              x1="50"
+              y1="100"
+              x2="750"
+              y2="100"
+              stroke="rgba(127, 163, 160, 0.2)"
+              stroke-width="1"
+            />
+            <line
+              x1="50"
+              y1="50"
+              x2="750"
+              y2="50"
+              stroke="rgba(127, 163, 160, 0.2)"
+              stroke-width="1"
+            />
+
+            <!-- Income Line (Green) -->
+            <polyline
+              points="50,125 166,100 282,110 398,75 514,90 630,70"
+              fill="none"
+              stroke="#29BE7E"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Expense Line (Coral) -->
+            <polyline
+              points="50,150 166,135 282,130 398,145 514,125 630,155"
+              fill="none"
+              stroke="#CC8063"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Savings Line (Teal Blue) -->
+            <polyline
+              points="50,175 166,165 282,170 398,160 514,165 630,145"
+              fill="none"
+              stroke="#3276A0"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Income points -->
+            <circle cx="50" cy="125" r="5" fill="#29BE7E" />
+            <circle cx="166" cy="100" r="5" fill="#29BE7E" />
+            <circle cx="282" cy="110" r="5" fill="#29BE7E" />
+            <circle cx="398" cy="75" r="5" fill="#29BE7E" />
+            <circle cx="514" cy="90" r="5" fill="#29BE7E" />
+            <circle cx="630" cy="70" r="5" fill="#29BE7E" />
+
+            <!-- Expense points -->
+            <circle cx="50" cy="150" r="5" fill="#CC8063" />
+            <circle cx="166" cy="135" r="5" fill="#CC8063" />
+            <circle cx="282" cy="130" r="5" fill="#CC8063" />
+            <circle cx="398" cy="145" r="5" fill="#CC8063" />
+            <circle cx="514" cy="125" r="5" fill="#CC8063" />
+            <circle cx="630" cy="155" r="5" fill="#CC8063" />
+
+            <!-- Savings points -->
+            <circle cx="50" cy="175" r="5" fill="#3276A0" />
+            <circle cx="166" cy="165" r="5" fill="#3276A0" />
+            <circle cx="282" cy="170" r="5" fill="#3276A0" />
+            <circle cx="398" cy="160" r="5" fill="#3276A0" />
+            <circle cx="514" cy="165" r="5" fill="#3276A0" />
+            <circle cx="630" cy="145" r="5" fill="#3276A0" />
+
+            <!-- X-axis labels -->
+            <text
+              x="50"
+              y="275"
+              text-anchor="middle"
+              fill="#B9C5D3"
+              font-size="14"
+            >
+              Jul '25
+            </text>
+            <text
+              x="166"
+              y="275"
+              text-anchor="middle"
+              fill="#B9C5D3"
+              font-size="14"
+            >
+              Aug '25
+            </text>
+            <text
+              x="282"
+              y="275"
+              text-anchor="middle"
+              fill="#B9C5D3"
+              font-size="14"
+            >
+              Sep '25
+            </text>
+            <text
+              x="398"
+              y="275"
+              text-anchor="middle"
+              fill="#B9C5D3"
+              font-size="14"
+            >
+              Oct '25
+            </text>
+            <text
+              x="514"
+              y="275"
+              text-anchor="middle"
+              fill="#B9C5D3"
+              font-size="14"
+            >
+              Nov '25
+            </text>
+            <text
+              x="630"
+              y="275"
+              text-anchor="middle"
+              fill="#B9C5D3"
+              font-size="14"
+            >
+              Dec '25
+            </text>
+          </svg>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item-chart">
+            <div class="legend-line" style="background: #29be7e"></div>
+            <span style="color: #e4edf3; font-weight: 500">Income</span>
+          </div>
+          <div class="legend-item-chart">
+            <div class="legend-line" style="background: #cc8063"></div>
+            <span style="color: #e4edf3; font-weight: 500">Expenses</span>
+          </div>
+          <div class="legend-item-chart">
+            <div class="legend-line" style="background: #3276a0"></div>
+            <span style="color: #e4edf3; font-weight: 500">Savings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget Controller -->
+      <div class="budget-controller">
+        <h2>💰 Budget Controller</h2>
+
+        <div class="budget-item" data-category="shopping" data-max="20000" data-value="8000">
+          <div class="budget-header">
+            <span class="budget-label">🛍️ Shopping</span>
+            <span class="budget-value">₹8,000</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 40%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹20,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="entertainment" data-max="10000" data-value="5000">
+          <div class="budget-header">
+            <span class="budget-label">🎬 Entertainment</span>
+            <span class="budget-value">₹5,000</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 50%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹10,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="subscriptions" data-max="5000" data-value="2500">
+          <div class="budget-header">
+            <span class="budget-label">📺 Subscriptions</span>
+            <span class="budget-value">₹2,500</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 50%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹5,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="food" data-max="20000" data-value="12000">
+          <div class="budget-header">
+            <span class="budget-label">🍽️ Food & Dining</span>
+            <span class="budget-value">₹12,000</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 60%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹20,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="travel" data-max="15000" data-value="6000">
+          <div class="budget-header">
+            <span class="budget-label">✈️ Travel</span>
+            <span class="budget-value">₹6,000</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 40%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹15,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="bills" data-max="100000" data-value="0">
+          <div class="budget-header">
+            <span class="budget-label">🧾 Bills</span>
+            <span class="budget-value">₹0</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 0%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹1,00,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="rent" data-max="200000" data-value="0">
+          <div class="budget-header">
+            <span class="budget-label">🏠 Rent</span>
+            <span class="budget-value">₹0</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 0%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹2,00,000</span>
+          </div>
+        </div>
+
+        <div class="budget-item" data-category="general" data-max="100000" data-value="0">
+          <div class="budget-header">
+            <span class="budget-label">📦 General</span>
+            <span class="budget-value">₹0</span>
+          </div>
+          <div class="budget-slider-container">
+            <div class="budget-slider-fill" style="width: 0%">
+              <div class="budget-slider-thumb"></div>
+            </div>
+          </div>
+          <div class="budget-info">
+            <span>₹0</span>
+            <span>₹1,00,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie Charts -->
+      <div class="pie-charts-grid">
+        <div class="pie-chart-card">
+          <h3>Within Budget Categories</h3>
+          <div class="pie-chart pie-in-budget" id="withinBudgetChart"></div>
+          <div class="legend" id="withinBudgetLegend"></div>
+        </div>
+
+        <div class="pie-chart-card">
+          <h3>Over Budget Categories</h3>
+          <div class="pie-chart pie-out-budget" id="overBudgetChart"></div>
+          <div class="legend" id="overBudgetLegend"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Grid - 3 Columns -->
+      <div class="bottom-grid">
+        <!-- Recent Transactions -->
+        <div class="info-card">
+          <h3>💳 Recent Transactions</h3>
+          <div class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-name">Grocery Store</div>
+              <div class="transaction-date">Dec 12, 2025</div>
+            </div>
+            <div class="transaction-amount amount-negative">-₹2,450</div>
+          </div>
+          <div class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-name">Salary Deposit</div>
+              <div class="transaction-date">Dec 10, 2025</div>
+            </div>
+            <div class="transaction-amount amount-positive">+₹85,000</div>
+          </div>
+          <div class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-name">Restaurant</div>
+              <div class="transaction-date">Dec 11, 2025</div>
+            </div>
+            <div class="transaction-amount amount-negative">-₹1,800</div>
+          </div>
+          <div class="see-more">
+            <a href="transaction.html">See More →</a>
+          </div>
+        </div>
+
+        <!-- Upcoming Bills -->
+        <div class="info-card editable-card">
+          <div class="section-heading"><h3>📅 Upcoming Bills</h3><button class="small-action" id="addBillBtn" type="button">+ Add</button></div>
+          <div id="billsList"></div>
+          <div class="see-more"><button class="text-action" id="seeAllBillsBtn" type="button">See more</button></div>
+        </div>
+
+        <!-- Savings Goals -->
+        <div class="info-card editable-card">
+          <div class="section-heading"><h3>🎯 Savings Goals</h3><button class="small-action" id="addGoalBtn" type="button">+ Add</button></div>
+          <div id="goalsList"></div>
+          <div class="see-more"><button class="text-action" id="seeAllGoalsBtn" type="button">See more</button></div>
+        </div>
+      </div>
+    </div>
+
+    
+      <!-- Footer -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="./homepage.html">FinanceFlow</a>
+          <p>Track spending, manage budgets, and build savings with confidence.</p>
+        </div>
+        <div class="site-footer__meta">
+          <nav class="site-footer__links" aria-label="Footer">
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./privacy.html">Privacy Policy</a>
+          </nav>
+          <p class="site-footer__credit">Made with <span class="site-footer__heart" aria-hidden="true">♥</span> by Janhavi Pandey</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="profileModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <div class="modal-header"><div class="profile-modal-heading"><span class="profile-avatar" aria-hidden="true"></span><h3 id="profileModalTitle">Profile Details</h3></div><button class="close-btn" id="closeProfileModal" type="button">×</button></div>
+        <form id="profileForm" class="profile-form">
+          <label>Name<input id="profileName" type="text" required /></label>
+          <label>Date of Birth<input id="profileDob" type="date" /></label>
+          <p>Email <strong id="profileEmail"></strong></p>
+          <div class="form-actions"><button class="btn btn-primary" type="submit">Save details</button><button class="btn logout-profile" id="profileLogoutBtn" type="button">Log out</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="billModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
+        <div class="modal-header"><h3 id="billModalTitle">Add Upcoming Bill</h3><button class="close-btn modal-close" type="button">×</button></div>
+        <form id="billForm" class="profile-form"><label>Bill name<input name="name" required /></label><label>Amount<input name="amount" type="number" min="1" required /></label><label>Due date<input name="dueDate" type="date" required /></label><div class="form-actions"><button class="btn btn-primary" type="submit">Save Bill</button></div></form>
+      </div>
+    </div>
+
+    <div class="modal" id="goalModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+        <div class="modal-header"><h3 id="goalModalTitle">Add Savings Goal</h3><button class="close-btn modal-close" type="button">×</button></div>
+        <form id="goalForm" class="profile-form"><label>Goal name<input name="name" required /></label><label>Target amount<input name="target" type="number" min="1" required /></label><label>Current saved (deducted from available balance)<input name="saved" type="number" min="0" value="0" required /></label><div class="form-actions"><button class="btn btn-primary" type="submit">Save Goal</button></div></form>
+      </div>
+    </div>
+
+    <div class="modal" id="contributionModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="contributionModalTitle">
+        <div class="modal-header"><h3 id="contributionModalTitle">Add savings</h3><button class="close-btn modal-close" type="button">×</button></div>
+        <form id="contributionForm" class="profile-form"><p id="contributionGoalName"></p><p class="muted">This amount will be deducted from your available balance and added to this goal.</p><label>Amount to add<input name="amount" type="number" min="1" required /></label><div class="form-actions"><button class="btn btn-primary" type="submit">Add to this goal</button></div></form>
+      </div>
+    </div>
+
+    <div class="modal" id="collectionModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle">
+        <div class="modal-header"><h3 id="collectionModalTitle">All items</h3><button class="close-btn modal-close" type="button">×</button></div>
+        <div id="collectionModalList" class="collection-modal-list"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="./assets/scripts/app-bootstrap.js"></script>
+  </body>

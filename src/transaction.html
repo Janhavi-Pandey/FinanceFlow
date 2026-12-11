@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanceFlow - Transactions</title>
+
+<link rel="icon" href="https://img.icons8.com/?size=100&id=ntbOqE0dGZYl&format=png&color=000000">
+
+<link rel="stylesheet" href="./assets/styles/transaction.css">
+<link rel="stylesheet" href="./assets/styles/operation-status.css">
+<link rel="stylesheet" href="./assets/styles/footer.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-left">
+    <a class="logo" href="homepage.html">FinanceFlow</a>
+    <ul class="nav-links">
+      <li><a href="landing-pg.html">Dashboard</a></li>
+      <li><a href="transaction.html">Transactions</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" type="button" aria-label="Notifications">
+      🔔
+      <span class="notification-dot"></span>
+    </button>
+    <div class="notification-panel" id="notificationPanel" aria-hidden="true">
+      <div class="notification-panel-header"><strong>Notifications</strong><button id="markNotificationsRead" type="button">Mark all read</button></div>
+      <div id="notificationList"></div>
+    </div>
+    <div class="user-profile">
+      <span class="profile-avatar" aria-label="Profile" role="img"></span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Page Container -->
+<main class="page">
+
+<!-- Top Controls -->
+<section class="top-controls">
+
+<div class="month-badge">
+  <label class="sr-only" for="transactionMonthSelect">Select month</label>
+  <label class="sr-only" for="transactionYearSelect">Select year</label>
+  <div class="month-search-fields">
+    <div class="month-field">
+      <select id="transactionMonthSelect" aria-label="Select month"></select>
+    </div>
+    <div class="year-field">
+      <select id="transactionYearSelect" aria-label="Select year"></select>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+<button class="btn" id="applyFilterBtn">Apply Filter</button>
+<button class="btn btn-primary" id="openModalBtn">+ Add Transaction</button>
+
+<div class="filter-panel" id="filterPanel">
+<div class="filter-title">Choose a date filter</div>
+<div class="filter-pills">
+<button class="pill" type="button">Today</button>
+<button class="pill" type="button">This Week</button>
+<button class="pill" type="button">This Month</button>
+<button class="pill active" type="button">All Months</button>
+</div>
+</div>
+</div>
+
+</section>
+
+
+<!-- Transactions Section -->
+<section class="transactions glass">
+
+<div class="transactions-head">
+
+<div>
+<h2>Transactions</h2>
+<p class="muted">
+Filter by date and categories, edit directly from the list.
+</p>
+</div>
+
+</div>
+
+<div class="toolbar">
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search transactions..." aria-label="Search transactions" />
+  </div>
+  <div class="filter-controls">
+    <select id="categoryFilter" aria-label="Filter by category">
+      <option value="all">All categories</option>
+    </select>
+    <select id="typeFilter" aria-label="Filter by type">
+      <option value="all">All types</option>
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+  </div>
+</div>
+
+<!-- Transactions List -->
+<div class="tx-list" id="transactionList"></div>
+
+</section>
+
+<section class="analytics-panel glass" aria-labelledby="financeAnalysisTitle">
+  <div class="analytics-header">
+    <div><h2 id="financeAnalysisTitle">Financial status</h2><p class="muted">A browser-generated snapshot based on your saved transactions.</p></div>
+    <div class="analytics-actions"><button class="btn" id="generateAnalysisBtn" type="button">Generate analysis</button><button class="btn btn-primary" id="printReportBtn" type="button">Print / Save PDF</button></div>
+  </div>
+  <article id="financialAnalysis" class="financial-analysis" aria-live="polite"></article>
+</section>
+
+<div class="modal" id="transactionModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="transactionModalTitle">
+    <div class="modal-header">
+      <h3 id="transactionModalTitle">Add Transaction</h3>
+      <button type="button" class="close-btn" id="closeTransactionModal">×</button>
+    </div>
+
+    <form id="addTransactionForm">
+      <div class="form-row">
+        <label>
+          Description
+          <input type="text" name="desc" placeholder="e.g. Grocery shopping" required />
+        </label>
+      </div>
+
+      <div class="form-row two-cols">
+        <label>
+          Amount
+          <input type="number" name="amount" min="1" step="0.01" placeholder="0.00" required />
+        </label>
+        <label>
+          Type
+          <select name="type" required>
+            <option value="" selected disabled>Choose transaction type</option>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-row two-cols">
+        <label>
+          Category
+          <select name="category" required>
+            <option value="" selected disabled>Choose category</option>
+          </select>
+        </label>
+        <label>
+          Date
+          <input type="date" name="date" required />
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn" id="cancelTransactionModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<div class="modal" id="profileModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-header"><div class="profile-modal-heading"><span class="profile-avatar" aria-hidden="true"></span><h3 id="profileModalTitle">Profile Details</h3></div><button class="close-btn" id="closeProfileModal" type="button">×</button></div>
+    <form id="profileForm" class="profile-form">
+      <label>Name<input id="profileName" type="text" required /></label>
+      <label>Date of Birth<input id="profileDob" type="date" /></label>
+      <p>Email <strong id="profileEmail"></strong></p>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Save details</button><button class="btn logout-profile" id="profileLogoutBtn" type="button">Log out</button></div>
+    </form>
+  </div>
+</div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="./homepage.html">FinanceFlow</a>
+          <p>Track spending, manage budgets, and build savings with confidence.</p>
+        </div>
+        <div class="site-footer__meta">
+          <nav class="site-footer__links" aria-label="Footer">
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./privacy.html">Privacy Policy</a>
+          </nav>
+          <p class="site-footer__credit">Made with <span class="site-footer__heart" aria-hidden="true">♥</span> by Janhavi Pandey</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./assets/scripts/app-bootstrap.js"></script>
+  </body>
+</html>
