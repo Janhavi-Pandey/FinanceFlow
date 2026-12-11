@@ -1,6 +1,6 @@
-import { getMonthSelectorOptions, matchesTransactionDateFilters, TRANSACTION_CATEGORIES } from './finance-utils.js';
+ import { getMonthSelectorOptions, matchesTransactionDateFilters, TRANSACTION_CATEGORIES } from './finance-utils.js';
 import { beginButtonLoading, showOperationStatus } from './operation-status.js';
-
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 window.FinanceFlowOnReady(() => {
   if (!window.FinanceFlowAuth || !window.FinanceFlowStore) {
     return;
@@ -259,7 +259,7 @@ window.FinanceFlowOnReady(() => {
       const { data: sessionData, error: sessionError } = await window.FinanceFlowSupabase.auth.getSession();
       if (sessionError) throw sessionError;
       if (!sessionData.session) throw new Error('Please log in again to generate an analysis.');
-      const response = await fetch('/api/analyze-transactions', {
+     const response = await fetch(`${API_BASE_URL}/api/analyze-transactions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

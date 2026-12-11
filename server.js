@@ -117,3 +117,4 @@ if (isDirectExecution) {
 }
 
 export { app, server };
+export default app;
