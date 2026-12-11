@@ -220,11 +220,11 @@ Then open:
 
 FinanceFlow is deployed using separate Vercel projects for the frontend and Express backend.
 
-| Component | Deployment |
-|---|---|
-| 🌐 Frontend | [FinanceFlow Live Demo](https://financeflow-dun-one.vercel.app/homepage.html) |
-| ⚙️ Backend | [FinanceFlow API](https://financeflow-api-omega.vercel.app/) |
-| 🗄️ Database & Authentication | Supabase |
+| Component |  
+|---| 
+| 🌐 Frontend |  
+| ⚙️ Backend | 
+| 🗄️ Database & Authentication |  
 
 ### Deployment Environment Variables
 
@@ -255,13 +255,7 @@ For production, also configure the deployed frontend domain and the required pas
 
 Before production use, test data isolation with separate user accounts.
 
-## 📌 Important Notes
-
-- Older versions of FinanceFlow stored financial records in browser storage. This version does not automatically import or delete those records.
-- Records that need to be retained require a reviewed migration into the appropriate authenticated Supabase account.
-- New users may need to confirm their email address if email confirmation is enabled.
-- FinanceFlow is a project for personal finance tracking and does not provide banking or payment services.
-
+ 
 ---
 
 <p align="center">
