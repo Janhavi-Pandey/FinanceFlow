@@ -1,52 +1,126 @@
-# FinanceFlow
+#  FinanceFlow
 
-FinanceFlow is a personal finance dashboard for tracking income and expenses, managing budgets and upcoming bills, and building savings goals. Supabase provides authentication and PostgreSQL storage. An optional Express API provides Gemini-powered transaction analysis.
+### Take control of your money. Build better financial habits.
 
-## What it does
+FinanceFlow is a personal finance dashboard that helps users manage their money in one place. Track income and expenses, monitor budgets, manage upcoming bills, build savings goals, and understand spending patterns with optional AI-powered insights.
 
-- Records and filters income and expense transactions.
-- Summarizes monthly income, expenses, goal contributions, and available balance.
-- Tracks category budgets and spending.
-- Manages bills, highlights unpaid bills that are due within four days or overdue, and lets users mark bills as paid.
-- Tracks savings goals over time. Goal contributions reduce the available balance and are included in the month they were made.
-- Provides optional Gemini analysis for saved transactions.
+<p align="center">
+  <img width="1897" height="871" alt="image" src="https://github.com/user-attachments/assets/4b428d4e-52d4-44b3-b9a7-03ecdf6e5a3d" />
 
-FinanceFlow records bill payment status; it does not transfer money or pay bills through a bank.
+   
+</p>
 
-## Technology
+<p align="center">
+  <a href="https://financeflow-dun-one.vercel.app/homepage.html"><strong>🌐 Explore Live Demo</strong></a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/Janhavi-Pandey/FinanceFlow"><strong>💻 View Source Code</strong></a>
+</p>
 
-- Frontend: multi-page HTML, CSS, and JavaScript built with Vite.
-- Authentication and database: Supabase Auth and PostgreSQL with row-level security.
-- Optional AI API: Express and Google Gemini.
-- Tests: Node.js built-in test runner.
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
 
-## Project structure
+---
 
-- `src/` — HTML pages and browser code.
-- `src/assets/scripts/` — authentication, data access, dashboard behavior, and shared finance utilities.
-- `src/assets/styles/` — page styles and shared styles.
-- `server.js` — Express API and production static-file server.
-- `supabase/migrations/` — database schema and validation migrations.
-- `tests/` — automated unit and HTTP integration tests.
-- `dist/` — generated production build; do not edit by hand.
+## ✨ What Can You Do with FinanceFlow?
 
-## Requirements
+| Feature | What it offers |
+|---|---|
+| 💰 **Transaction Management** | Record, organize, and filter income and expenses. |
+| 📊 **Financial Overview** | View monthly income, expenses, savings contributions, and available balance. |
+| 🎯 **Budget Tracking** | Set category-wise budgets and monitor your spending. |
+| 📅 **Bill Management** | Track upcoming and overdue bills and mark them as paid. |
+| 🏦 **Savings Goals** | Create savings goals and track contributions over time. |
+| 🤖 **AI Financial Insights** | Generate Gemini-powered analysis of saved transactions. |
 
-- Node.js 20.19+ or 22.12+.
-- A Supabase project.
-- A Gemini API key only if you want to use AI transaction analysis.
+> **Please note:** FinanceFlow tracks bill payment status. It does not connect to bank accounts, transfer money, or make payments on your behalf.
 
-## For people using the deployed app
+## 🧭 How It Works
 
-The setup steps below are for the project owner or developer, not for each user. After the app is deployed and connected to Supabase, users only need to open its URL and sign up or log in. They do not need to install Node.js, create a `.env` file, run database migrations, or start the development servers. If email confirmation is enabled, new users will also need to confirm their email.
+FinanceFlow connects the frontend, database, authentication service, and AI backend to provide a unified personal finance experience.
 
-## Run locally
+```mermaid
+flowchart TD
+    A([User]) --> B[FinanceFlow Frontend]
 
-Follow this section only when developing or running FinanceFlow on your own computer.
+    B --> C[Supabase Authentication]
+    B --> D[(Supabase PostgreSQL)]
+    B --> E[Express Backend]
 
-### 1. Configure Supabase
+    E -->|Transaction Analysis| F[Google Gemini API]
+    F --> E
+    E -->|Analysis Results| B
 
-Create a Supabase project. In its SQL Editor, run these migrations in order:
+    C --> B
+    D --> B
+```
+
+## 🖥️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript, Vite |
+| Backend | Node.js, Express |
+| Authentication | Supabase Auth |
+| Database | Supabase PostgreSQL |
+| AI Integration | Google Gemini API |
+| Testing | Node.js built-in test runner |
+| Deployment | Vercel |
+
+## 🏗️ Project Structure
+
+```text
+FinanceFlow/
+│
+├── assets/
+│   └── screenshots/          # README application screenshots
+│
+├── src/
+│   ├── assets/
+│   │   ├── scripts/           # Frontend JavaScript
+│   │   └── styles/            # CSS stylesheets
+│   └── *.html                 # Application pages
+│
+├── supabase/
+│   └── migrations/            # Database migrations
+│
+├── tests/                     # Automated tests
+│
+├── server.js                  # Express backend
+├── vite.config.js              # Vite configuration
+├── package.json
+├── .env.example
+└── README.md
+```
+
+## 🚀 Getting Started
+
+Follow these steps to run FinanceFlow locally.
+
+### Prerequisites
+
+- Node.js 20.19+ or 22.12+
+- npm
+- A Supabase project
+- A Gemini API key (optional, required for AI analysis)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Janhavi-Pandey/FinanceFlow.git
+cd FinanceFlow
+```
+
+### 2. Set Up the Database
+
+Create a Supabase project and run the following SQL migrations in order using the Supabase SQL Editor:
 
 1. `supabase/migrations/20261210000000_initial_schema.sql`
 2. `supabase/migrations/20261210000001_goal_contributions.sql`
@@ -54,83 +128,146 @@ Create a Supabase project. In its SQL Editor, run these migrations in order:
 
 If the first two migrations are already installed, run only the validation migration.
 
-In Supabase Authentication → URL Configuration:
+Under **Supabase → Authentication → URL Configuration**, configure:
 
-- Set the local Site URL to `http://localhost:5173/`.
-- Add `http://localhost:5173/**` to the allowed redirect URLs.
+- **Site URL:** `http://localhost:5173/`
+- **Redirect URL:** `http://localhost:5173/**`
 
-### 2. Set environment variables
+### 3. Configure Environment Variables
 
-From the project root, copy the example file:
+Create a local `.env` file from the example:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` with values from your Supabase project:
+Add your project credentials to `.env`:
 
-```dotenv
+```env
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-publishable-or-anon-key
+
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_ANON_KEY=your-publishable-or-anon-key
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
+
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-3.6-flash
 PORT=3000
 ```
 
-The `VITE_*` values are used by the browser. The server-side Supabase values are used to verify API requests. `GEMINI_API_KEY` is optional; without it, the finance features work but AI analysis is unavailable. Never put a Supabase `service_role` key in this app or in a `VITE_*` variable.
+Use the same Gemini model name configured for your deployment. The API key is optional if you do not need AI analysis.
 
-Do not commit `.env`; `.env.example` is safe to share.
+**Security reminders:**
 
-### 3. Install dependencies
+- Never commit `.env` to GitHub.
+- Never expose a Supabase `service_role` or secret key in frontend code.
+- Keep private API credentials on the server side.
+- Use only the Supabase publishable/anon key in browser-exposed variables.
+
+### 4. Install Dependencies
 
 ```bash
 npm ci
 ```
 
-### 4. Start the app
+### 5. Run the Application
 
-Open two terminals in the project root.
+Open two terminals from the project root.
 
-**Terminal 1 — Express API:**
+**Terminal 1 — Backend**
 
 ```bash
 npm start
 ```
 
-**Terminal 2 — Vite frontend:**
+**Terminal 2 — Frontend**
 
 ```bash
 npm run dev
 ```
 
-Open the URL Vite prints, normally `http://localhost:5173/`. The root page redirects to the FinanceFlow homepage. Vite proxies `/api/*` requests to the local Express server on port 3000.
+Open the URL shown by Vite, normally:
 
-## Test and build
+`http://localhost:5173/`
+
+The Vite development server proxies `/api/*` requests to the local Express backend.
+
+## 🧪 Testing
+
+Run the automated test suite:
 
 ```bash
 npm test
-npm run build
 ```
 
-To run the built site locally instead of Vite, first build it, then start Express:
+Build the production frontend:
 
 ```bash
 npm run build
+```
+
+To serve the production build locally:
+
+```bash
 npm start
 ```
 
-Open `http://localhost:3000/`. Express serves the generated `dist/` files and the `/api/*` endpoints.
+Then open:
 
-## Deployment notes
+`http://localhost:3000/`
 
-Set the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables in the build environment. Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and (optionally) `GEMINI_API_KEY` in the server runtime environment. For production, add the deployed domain and reset-password URL to Supabase Auth’s allowed URLs.
+## ☁️ Deployment
 
-**Vercel:** This repository currently uses Express in `server.js` for `/api/analyze-transactions`. Deploying only the Vite `dist/` output will not run that Express endpoint, so Gemini analysis will not work until the endpoint is moved to a Vercel Function (for example, `api/analyze-transactions.js`) or the Express API is hosted separately. The app is a multi-page Vite site; do not add a catch-all SPA rewrite.
+FinanceFlow is deployed using separate Vercel projects for the frontend and Express backend.
 
-Before a production launch, test email confirmation and password reset, confirm data isolation with two accounts, and verify database operations persist after refresh. Enable HTTPS and backups, and publish an appropriate privacy notice.
+| Component | Deployment |
+|---|---|
+| 🌐 Frontend | [FinanceFlow Live Demo](https://financeflow-dun-one.vercel.app/homepage.html) |
+| ⚙️ Backend | [FinanceFlow API](https://financeflow-api-omega.vercel.app/) |
+| 🗄️ Database & Authentication | Supabase |
 
-## Existing browser data
+### Deployment Environment Variables
 
-Older FinanceFlow versions stored accounts and finance records in browser storage. This version does not automatically import or delete that data. Any records that need to be retained require a reviewed, one-time migration into the correct authenticated Supabase account.
+**Frontend Vercel project:**
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_API_BASE_URL`
+
+**Backend Vercel project:**
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+- `FRONTEND_URL`
+
+Configure these variables in the corresponding Vercel project settings. Redeploy the relevant project after changing its environment variables.
+
+For production, also configure the deployed frontend domain and the required password-reset redirect URL in Supabase Authentication settings.
+
+## 🔐 Security & Data Handling
+
+- Supabase handles user authentication and PostgreSQL storage.
+- Backend API requests use Supabase access tokens for authentication.
+- Private AI credentials are kept on the server side.
+- Database Row Level Security (RLS) policies should be enabled and verified to ensure users can access only their own financial records.
+
+Before production use, test data isolation with separate user accounts.
+
+## 📌 Important Notes
+
+- Older versions of FinanceFlow stored financial records in browser storage. This version does not automatically import or delete those records.
+- Records that need to be retained require a reviewed migration into the appropriate authenticated Supabase account.
+- New users may need to confirm their email address if email confirmation is enabled.
+- FinanceFlow is a project for personal finance tracking and does not provide banking or payment services.
+
+---
+
+<p align="center">
+  <strong>Built with 💙 to make personal finance management simpler.</strong>
+</p>
+
+<p align="center">
+  <sub>FinanceFlow · Personal Finance Dashboard</sub>
+</p>
